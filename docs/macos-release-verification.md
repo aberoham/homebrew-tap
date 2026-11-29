@@ -16,6 +16,14 @@ Each release from its cutover also needs an online notarization ticket, checked 
 ticket blocks publication. The generated olk cask keeps quarantine from the
 cutover onward.
 
+From 0.7.0, entra's macOS archives carry the executable inside a signed and
+stapled `Entra.app`, whose embedded provisioning profile authorises keychain
+entitlements, with `bin/entra` as a relative link into it. The formula installs
+the whole bundle under its prefix and links `bin/entra` to the executable; an
+archive without the bundle, from an earlier release, installs as before. The
+gate runs on the linked executable, which `codesign` verifies as the bundle's
+main executable.
+
 Older versions intentionally remain available for explicit rollback, with the
 legacy olk quarantine hook preserved. Scheduled updates cannot downgrade the
 version. The signature gate does not authenticate Linux or Windows artifacts;

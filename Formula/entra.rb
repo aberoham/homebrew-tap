@@ -27,7 +27,17 @@ class Entra < Formula
   end
 
   def install
-    bin.install "bin/entra"
+    # From 0.7.0 the macOS archives carry entra inside a signed Entra.app,
+    # whose embedded provisioning profile authorises the keychain
+    # entitlements, and bin/entra is a relative link into it. The bundle
+    # must stay whole, so it goes under the prefix and bin links into it.
+    # Earlier releases, still installable for a rollback, ship a bare binary.
+    if File.directory?("Entra.app")
+      prefix.install "Entra.app"
+      bin.install_symlink prefix/"Entra.app/Contents/MacOS/entra"
+    else
+      bin.install "bin/entra"
+    end
     doc.install Dir["share/doc/entra/*"]
   end
 
@@ -39,8 +49,8 @@ class Entra < Formula
       From 0.1.1, macOS releases are Developer ID signed, so the Keychain's
       "Always Allow" persists across upgrades. Expect one more prompt on the
       first upgrade from an earlier release. Do not re-sign the installed
-      binary. See "macOS keychain prompts after every upgrade" in
-      #{doc}/docs/troubleshooting.md
+      binary, or its enclosing Entra.app if present. See "macOS keychain
+      prompts after every upgrade" in #{doc}/docs/troubleshooting.md
     EOS
   end
 
