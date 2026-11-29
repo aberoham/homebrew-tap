@@ -2,27 +2,27 @@ class Purview < Formula
   desc "Microsoft Purview eDiscovery (Premium) searches and exports from the command line"
   homepage "https://github.com/aberoham/ms-purview-cli"
   license "MIT"
-  version "0.5.1"
+  version "0.5.2"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.1/purview-v0.5.1-aarch64-apple-darwin.tar.gz"
-      sha256 "d0983748d440d85846251a2388a70ac8045dcbbb72554e3697e1acf15aa96969"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.2/purview-v0.5.2-aarch64-apple-darwin.tar.gz"
+      sha256 "9987c6e8846b6111aeaca2278cb3c2c2007b173b90548806d21696aafa48c07e"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.1/purview-v0.5.1-x86_64-apple-darwin.tar.gz"
-      sha256 "4bddff4f6374072716252833162dbec41b60a387a954e75779c0674b3c210409"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.2/purview-v0.5.2-x86_64-apple-darwin.tar.gz"
+      sha256 "0763da49e57cc581954b329ebbf44098f067e82c0fa9fd1cb20e576cf8ced936"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.1/purview-v0.5.1-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "2e0c430da2efd39bef18f89a83c77aec31f2d43cc56618d312309e5e96a2296f"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.2/purview-v0.5.2-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "fb42f93dccf92f13b621b70bb84a92388d0b054d6e9d9a83f02fdb5074d91090"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.1/purview-v0.5.1-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c44ad7fe4217c8792d32488d67aaba426491c5562c2c13f9cbe576bb087c6437"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.5.2/purview-v0.5.2-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "3b665023c6171bd24be032869f3a023e17656dbc9be9dd9714984a419b5de1aa"
     end
   end
 
