@@ -29,6 +29,8 @@ class Purview < Formula
   def install
     bin.install "bin/purview"
     doc.install Dir["share/doc/purview/*"]
+    # Archives from v0.5.3 carry the manual page; earlier ones do not.
+    man1.install "share/man/man1/purview.1" if File.exist?("share/man/man1/purview.1")
   end
 
   def caveats
