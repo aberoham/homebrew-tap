@@ -38,6 +38,10 @@ brew install aberoham/tap/spo
 then the tap has no `Formula/purview.rb` and that install fails; the updater
 creates the formula when it publishes the first release.
 
+`spo` works the same way: the formula appears once the updater has published a
+first release. While there are only pre-releases, that takes a run by hand with
+the tag: `gh workflow run update-spo-formula.yml -f tag=vX.Y.Z-rc.N`.
+
 Use fully qualified package names when selecting this tap; that also trusts the
 one package under Homebrew's tap trust rules. Installing from here does not
 replace a tool already installed from another tap: uninstall that one first.
