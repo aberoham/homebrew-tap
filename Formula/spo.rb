@@ -28,13 +28,18 @@ class Spo < Formula
 
   def install
     bin.install "bin/spo"
-    doc.install Dir["share/doc/spo/*"]
+    # Releases up to 0.1.0-rc.3 hold documents in place of the manual page.
+    if File.exist?("share/man/man1/spo.1")
+      man1.install "share/man/man1/spo.1"
+    else
+      doc.install Dir["share/doc/spo/*"]
+    end
   end
 
   def caveats
     <<~EOS
       spo needs an app registration in your own Microsoft Entra ID tenant.
-      Setup: #{doc}/docs/auth.md
+      Setup: https://github.com/aberoham/ms-spo-cli/blob/main/docs/auth.md
     EOS
   end
 

@@ -225,7 +225,10 @@ jobs:
             echo "spo version does not report ${TAG#v}" >&2
             exit 1
           fi
-          test -x "$(brew --prefix)/share/doc/spo/contrib/resign.sh"
+          # Releases up to v0.1.0-rc.3 have no manual page.
+          if [[ "$TAG" != v0.1.0-rc.[123] ]]; then
+            test -f "$(brew --prefix)/share/man/man1/spo.1"
+          fi
 
   publish:
     name: Publish formula
