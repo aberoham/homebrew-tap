@@ -158,7 +158,9 @@ jobs:
     name: Install on ${{ matrix.runner }}
     needs: prepare
     if: needs.prepare.outputs.changed == 'true'
-    runs-on: ${{ matrix.runner }}
+    # The Apple silicon test runs in a throwaway VM on the maintainer's own
+    # runner while the MAC_RUNNER variable is set, else on GitHub's image.
+    runs-on: ${{ matrix.runner == 'macos-latest' && github.actor == 'aberoham' && github.triggering_actor == 'aberoham' && vars.MAC_RUNNER || matrix.runner }}
     timeout-minutes: 20
     permissions:
       contents: read
