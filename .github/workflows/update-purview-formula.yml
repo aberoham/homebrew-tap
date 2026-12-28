@@ -159,9 +159,9 @@ jobs:
     name: Install on ${{ matrix.runner }}
     needs: prepare
     if: needs.prepare.outputs.changed == 'true'
-    # The Apple silicon test runs in a throwaway VM on the maintainer's own
-    # runner while the MAC_RUNNER variable is set, else on GitHub's image.
-    runs-on: ${{ matrix.runner == 'macos-latest' && github.actor == 'aberoham' && github.triggering_actor == 'aberoham' && vars.MAC_RUNNER || matrix.runner }}
+    # The macOS tests run in throwaway VMs on the maintainer's own arm64
+    # runner while the MAC_RUNNER variable is set, else on GitHub's images.
+    runs-on: ${{ startsWith(matrix.runner, 'macos-') && github.actor == 'aberoham' && github.triggering_actor == 'aberoham' && vars.MAC_RUNNER || matrix.runner }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -187,6 +187,7 @@ jobs:
       # and `purview --help` and touches no Microsoft account.
       - name: Verify, install and test
         env:
+          TEST_ON: ${{ matrix.runner }}
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
           GH_TOKEN: ${{ github.token }}
@@ -194,6 +195,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # The arm64 runner has an Intel Homebrew too, which needs Rosetta.
+          if [[ "$TEST_ON" == macos-15-intel && "$(uname -m)" == arm64 ]]; then
+            export PATH="/usr/local/bin:$PATH"
+            exec arch -x86_64 /bin/bash "$0"
+          fi
+          if [[ "$TEST_ON" == macos-15-intel && "$(uname -m) $(brew --prefix)" != "x86_64 /usr/local" ]]; then
+            echo "This is not an Intel Homebrew." >&2
+            exit 1
+          fi
           if [[ "$RUNNER_OS" == Linux ]]; then
             eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           fi
