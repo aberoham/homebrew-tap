@@ -9,6 +9,7 @@ module MacOSReleasePolicy
     "entra" => ["0.1.1", "com.aberoham.entra"],
     "olk" => ["1.14.1-alpha.2", "com.aberoham.olk"],
     "purview" => [nil, "com.aberoham.purview"],
+    "spo" => [nil, "com.aberoham.spo"],
   }.freeze
 
   def self.signed?(product, tag)

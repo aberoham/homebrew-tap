@@ -13,6 +13,7 @@ This tap is independent of the upstream projects' official release channels.
 | Microsoft Outlook, prereleases | `aberoham/tap/olk-next` (macOS cask) | Available; follows prereleases of [aberoham/olkcli](https://github.com/aberoham/olkcli) `next`. Conflicts with `olk`: both install `olk` |
 | Microsoft Entra (`entra`) | `aberoham/tap/entra` | Available; follows stable releases of [aberoham/ms-entra-cli](https://github.com/aberoham/ms-entra-cli) |
 | Microsoft Purview eDiscovery (`purview`) | `aberoham/tap/purview` | Follows stable releases of [aberoham/ms-purview-cli](https://github.com/aberoham/ms-purview-cli) from its first release |
+| Microsoft SharePoint (`spo`) | `aberoham/tap/spo` | Follows stable releases of [aberoham/ms-spo-cli](https://github.com/aberoham/ms-spo-cli); a pre-release is published by name until the first stable one |
 
 `teams-cli-next` and `olk-next` distribute my tested integration builds;
 `teams-cli` and `olk` distribute upstream's releases, rebuilt from upstream's
@@ -29,6 +30,7 @@ brew install aberoham/tap/teams-cli        # or aberoham/tap/teams-cli-next
 brew install --cask aberoham/tap/olk       # or aberoham/tap/olk-next
 brew install aberoham/tap/entra
 brew install aberoham/tap/purview
+brew install aberoham/tap/spo
 ```
 
 `purview` arrives with the first release of

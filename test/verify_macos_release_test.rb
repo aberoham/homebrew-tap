@@ -44,12 +44,14 @@ class VerifyMacOSReleaseTest < Minitest::Test
     assert_raises(RuntimeError) { verify("teams", "v0.7.1-alpha.3", bad_command: "--check-notarization") }
   end
 
-  # Purview was signed from its first release, so no version skips the gate,
+  # Purview and spo were signed from their first releases, so no version skips the gate,
   # including prereleases that RubyGems orders below 0.0.0.
-  def test_every_purview_release_requires_identity
+  def test_every_purview_and_spo_release_requires_identity
     %w[v0.0.0-alpha.1 v0.0.0-rc.1 v0.0.0 v0.0.1 v0.1.0-alpha.1 v0.1.0].each do |tag|
-      verify("purview", tag)
-      assert @commands.any? { |cmd| cmd.include?("--check-notarization") }, tag
+      %w[purview spo].each do |product|
+        verify(product, tag)
+        assert @commands.any? { |cmd| cmd.include?("--check-notarization") }, "#{product} #{tag}"
+      end
     end
   end
 
