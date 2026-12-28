@@ -1,28 +1,28 @@
 class TeamsCli < Formula
   desc "Microsoft Teams CLI for AI agents and automation"
   homepage "http://msteamscli.com/"
-  version "0.13.0"
+  version "0.14.0"
   license "MIT"
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.13.0/teams-v0.13.0-aarch64-apple-darwin.tar.gz"
-      sha256 "4ae51f1fce55108a2e3aa61f6a82039372d0e123132cecb2f8d7e088b70b275d"
+      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.14.0/teams-v0.14.0-aarch64-apple-darwin.tar.gz"
+      sha256 "190b72fa24b1ccc27fa0c671e7cef84282b664549dec46314706b808cee8e4b2"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.13.0/teams-v0.13.0-x86_64-apple-darwin.tar.gz"
-      sha256 "4ad6de02e49de88c349baafe70bec81d61a46abf610c789afe02cab912ffe4d8"
+      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.14.0/teams-v0.14.0-x86_64-apple-darwin.tar.gz"
+      sha256 "81c40861121e9fd58cc5073a381b68c3d08dd3e1aba2071ab3c0a56214f5acdc"
     end
   end
 
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.13.0/teams-v0.13.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "f18ffb6f0250e40878b2ee0850be024d174b440a0db3518251a7cc38b60aee71"
+      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.14.0/teams-v0.14.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "01195ad60239f6c7bc779fe575029d30d45679d4fc01193004c2908e4ef238ae"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.13.0/teams-v0.13.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "8fcd6ec54628a003474167c7a17a6f3277d0704c311ebb0c1900262a78c8a5a9"
+      url "https://github.com/aberoham/ms-teams-cli/releases/download/upstream-v0.14.0/teams-v0.14.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "3b95568c8a6a8074740b654877a849f589289aa0802d4281228673d84e37da8b"
     end
   end
 
