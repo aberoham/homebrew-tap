@@ -10,6 +10,8 @@ The required Team ID is `2VLHJGU477`; identifiers and inclusive cutovers are:
 | entra | com.aberoham.entra | 0.1.1 |
 | olk | com.aberoham.olk | 1.14.1-alpha.2 |
 | purview | com.aberoham.purview | every release |
+| spo | com.aberoham.spo | every release |
+| paflow | com.aberoham.paflow | every release |
 
 Each release from its cutover also needs an online notarization ticket, checked with
 `codesign --verify --strict --check-notarization`. A network failure or missing
