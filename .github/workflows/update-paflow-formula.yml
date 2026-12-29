@@ -195,6 +195,7 @@ jobs:
         run: |
           set -euo pipefail
           # The arm64 runner has an Intel Homebrew too, which needs Rosetta.
+          # This starts the script again, so the token is still exported here.
           if [[ "$TEST_ON" == macos-15-intel && "$(uname -m)" == arm64 ]]; then
             export PATH="/usr/local/bin:$PATH"
             exec arch -x86_64 /bin/bash "$0"
@@ -206,6 +207,9 @@ jobs:
           if [[ "$RUNNER_OS" == Linux ]]; then
             eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           fi
+          # Kept for the one command that needs it, and not for what is installed.
+          attestation_token="$GH_TOKEN"
+          unset GH_TOKEN
           brew tap-new --no-git aberoham/candidate
           cp "${RUNNER_TEMP}/candidate/paflow.rb" \
             "$(brew --repository aberoham/candidate)/Formula/paflow.rb"
@@ -220,7 +224,7 @@ jobs:
           # Every paflow release carries a build provenance attestation from
           # its release workflow, run on the tag.
           archive="$(brew --cache --formula aberoham/candidate/paflow)"
-          gh attestation verify "$archive" --repo "$RELEASE_REPOSITORY" \
+          GH_TOKEN="$attestation_token" gh attestation verify "$archive" --repo "$RELEASE_REPOSITORY" \
             --signer-workflow "${RELEASE_REPOSITORY}/.github/workflows/release.yml" \
             --source-ref "refs/tags/${TAG}"
 
