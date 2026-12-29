@@ -10,6 +10,7 @@ module MacOSReleasePolicy
     "olk" => ["1.14.1-alpha.2", "com.aberoham.olk"],
     "purview" => [nil, "com.aberoham.purview"],
     "spo" => [nil, "com.aberoham.spo"],
+    "paflow" => [nil, "com.aberoham.paflow"],
   }.freeze
 
   def self.signed?(product, tag)
