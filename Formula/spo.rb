@@ -2,27 +2,27 @@ class Spo < Formula
   desc "Read SharePoint Online from the command-line"
   homepage "https://github.com/aberoham/ms-spo-cli"
   license "MIT"
-  version "0.1.0-rc.10"
+  version "0.1.0-rc.11"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.10/spo-v0.1.0-rc.10-aarch64-apple-darwin.tar.gz"
-      sha256 "c96817cf22dd9ac652945d4fe8c810763a8624c677dda5afa88c800a4edec9cd"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.11/spo-v0.1.0-rc.11-aarch64-apple-darwin.tar.gz"
+      sha256 "c33521806fef0cfbbdeee0ad5f4992a4f270ffe1c6f69f40bef7f77af4aeabd8"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.10/spo-v0.1.0-rc.10-x86_64-apple-darwin.tar.gz"
-      sha256 "7440d00b22532bc69192c433fdc68003a4ee888a6cc0849aa508c561d42adb2a"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.11/spo-v0.1.0-rc.11-x86_64-apple-darwin.tar.gz"
+      sha256 "9b485eff82b5e376fca81b1c143cd274b9b4555ea13bb4884d8a2af1d881fc37"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.10/spo-v0.1.0-rc.10-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "0b58c7bc012524e2b82b1e8bb990e7525f48b714c23172599354df8f6dbe1a5d"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.11/spo-v0.1.0-rc.11-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "3e09dd5265933c829b7063ec6e15d5e473c06bac4749079d6e06e2395350eb0b"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.10/spo-v0.1.0-rc.10-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "653178d5524f7f6e919c4fa809552140f8782a80295f31874dd61679eb8537f0"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.11/spo-v0.1.0-rc.11-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "8731c6d7fa5bcdba30657e862a0c5426992e2565629b19f67c1cbc2f188a1e76"
     end
   end
 
