@@ -2,27 +2,27 @@ class Entra < Formula
   desc "Read-only Microsoft Entra ID directory lookups from the command line"
   homepage "https://github.com/aberoham/ms-entra-cli"
   license "MIT"
-  version "0.9.4"
+  version "0.10.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.9.4/entra-v0.9.4-aarch64-apple-darwin.tar.gz"
-      sha256 "6abccf52c7fbccc9e5ed765f59bef23fdfb4e39a56b38a67bd328edc71bdb724"
+      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.10.0/entra-v0.10.0-aarch64-apple-darwin.tar.gz"
+      sha256 "3eb6a5a5a2e512a8e360b3f266ecfc64519100405dd6f5c3f6da674349f32fe2"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.9.4/entra-v0.9.4-x86_64-apple-darwin.tar.gz"
-      sha256 "414ef5f70072899f489b4f47db8eb65fff2e7a35cb4b36fbdf2371b219db98a6"
+      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.10.0/entra-v0.10.0-x86_64-apple-darwin.tar.gz"
+      sha256 "3f3f7f553101aea5098b136fdc5e4b71d998e8847c742f80d1c8c9c03fb08313"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.9.4/entra-v0.9.4-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e5091b1cd5b0a4b99ec5aa1af469b8422690ca86b5677269185fa355e0eeca75"
+      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.10.0/entra-v0.10.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a13ca22444dc1c8cd5fa441c7eeadf33a164ffd3e76cf2218f757630a53686db"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.9.4/entra-v0.9.4-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "5d64d7abda2e4d941130d1d1fdfcbc83d2fe3ddcb37967c3b376ae5f8942446f"
+      url "https://github.com/aberoham/ms-entra-cli/releases/download/v0.10.0/entra-v0.10.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "8803f620d0ea79b6764c06e53a2e7963fb20de67ea24e0e5dcdbe1a4adb59f7d"
     end
   end
 
