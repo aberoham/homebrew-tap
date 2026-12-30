@@ -2,27 +2,27 @@ class Paflow < Formula
   desc "Read Power Automate cloud flows from the command-line"
   homepage "https://github.com/aberoham/ms-powerautomate-cli"
   license "MIT"
-  version "0.1.0-rc.6"
+  version "0.1.0-rc.7"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.6/paflow-v0.1.0-rc.6-aarch64-apple-darwin.tar.gz"
-      sha256 "99335cbf06eb5d7aa8fab422d2ebda7f7ee5561f90958f7c4ac804d77af561c6"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.7/paflow-v0.1.0-rc.7-aarch64-apple-darwin.tar.gz"
+      sha256 "1b76cf3cc657ad8035223807fd9ebba7188831e8baf42b3b1873c663da155c01"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.6/paflow-v0.1.0-rc.6-x86_64-apple-darwin.tar.gz"
-      sha256 "87592fcba95692fc74def0c9e3f18c48785c4f85e751491f48fb18bc71ce7909"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.7/paflow-v0.1.0-rc.7-x86_64-apple-darwin.tar.gz"
+      sha256 "82973daedc6e0164282c8b1ba7e5eceb70b2621665deecf5aa580c0d449efcc2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.6/paflow-v0.1.0-rc.6-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "947e0e973cb0d2a93575043b999d864c164979d22452fa1d8c7184646e4c8cb7"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.7/paflow-v0.1.0-rc.7-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "f9393d0f63821df8ca13eb86ed94d8302d66edd4a1b5884546f2a724ea0cb691"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.6/paflow-v0.1.0-rc.6-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c0c216bf4270e54b2f9824c5658fc99f9550920b38582105b13244f2cad2fd7f"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.7/paflow-v0.1.0-rc.7-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "ede9d495aa0f799847c4f654756fba6d3244e6beb346eeac8a8565263e242a69"
     end
   end
 
