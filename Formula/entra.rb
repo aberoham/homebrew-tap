@@ -1,5 +1,5 @@
 class Entra < Formula
-  desc "Read-only Microsoft Entra ID directory lookups from the command line"
+  desc "Microsoft Entra ID lookups, security posture, audit logs and opt-in writes"
   homepage "https://github.com/aberoham/ms-entra-cli"
   license "MIT"
   version "0.10.0"
