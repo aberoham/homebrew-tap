@@ -2,27 +2,27 @@ class Paflow < Formula
   desc "Read Power Automate cloud flows from the command-line"
   homepage "https://github.com/aberoham/ms-powerautomate-cli"
   license "MIT"
-  version "0.1.0-rc.9"
+  version "0.1.0-rc.10"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.9/paflow-v0.1.0-rc.9-aarch64-apple-darwin.tar.gz"
-      sha256 "0b8db685f0321a2ada5b6cfdcc9ef3bf663a54cab4bcaefaf223abf9bde5d9bf"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-aarch64-apple-darwin.tar.gz"
+      sha256 "06f514694de223e7cac06fa61a79273c87bfc22d50a34c96ca026dbdc3672af7"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.9/paflow-v0.1.0-rc.9-x86_64-apple-darwin.tar.gz"
-      sha256 "0ef2fcce850907ffc1c73c0aca94e624bfbd179479ae07c9fbe7f46c61c19832"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-x86_64-apple-darwin.tar.gz"
+      sha256 "1771c6e4edb1f2beed41d46c98bc7f753ca2c802acd40a55bfd48fff9bd5da6d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.9/paflow-v0.1.0-rc.9-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "7ae6120bbeac3ea33677907cb62edf8e0381430f18d6d7b8753dfadcf2f144c2"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "11cf6360879ce9ce2a06d4e1f83c812fa647f4fa7e6a7074898e715d50c6e325"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.9/paflow-v0.1.0-rc.9-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "ffac215d2f99a7733270734ccc804b3f89c63ce2588ab98cc5d53aa4eef15807"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "2f94eacf0b5abc216100e40b24a0f040a7301ce06c0ee1a375bacc53486f49d8"
     end
   end
 
