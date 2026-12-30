@@ -2,27 +2,27 @@ class Purview < Formula
   desc "Microsoft Purview eDiscovery (Premium) searches and exports from the command line"
   homepage "https://github.com/aberoham/ms-purview-cli"
   license "MIT"
-  version "0.11.0"
+  version "0.12.0-rc.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.11.0/purview-v0.11.0-aarch64-apple-darwin.tar.gz"
-      sha256 "1d82831e1868f0544491da44f417dddc50700879073732209bd9d48832deaebf"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-aarch64-apple-darwin.tar.gz"
+      sha256 "8966177fa108da45837e227519894cffa78ce263618a652b9fb3d4b5631a69c0"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.11.0/purview-v0.11.0-x86_64-apple-darwin.tar.gz"
-      sha256 "55b22f6a5f225dfe4b1275c660ba5b3172d3bd0b0a5815af8c6a0b3634088b90"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-x86_64-apple-darwin.tar.gz"
+      sha256 "0a970040c3cc9b5205c6ca0b6545c039cf094876dc9088b9c3b333325e3964c6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.11.0/purview-v0.11.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "cbc07652c201b8c9ebb8e741a2f615b7b6915b9d2b4000e0b7f31cac201ffdf5"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "445bdd783f38fcb561b1df510afb6b8fe748847fe82f703b6c0b6b0d97036a86"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.11.0/purview-v0.11.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "9422f87f0d7b67f381f31059f784d54a1d9620b602db07b0ce9ea8ea88bb60bf"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "9d0e27b1b8904ca31962df0bd5f205df5c7f186d3fad8c4b8c33bd1aa4423703"
     end
   end
 
