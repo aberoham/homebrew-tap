@@ -2,27 +2,27 @@ class Spo < Formula
   desc "Read SharePoint Online from the command-line"
   homepage "https://github.com/aberoham/ms-spo-cli"
   license "MIT"
-  version "0.1.0-rc.24"
+  version "0.2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.24/spo-v0.1.0-rc.24-aarch64-apple-darwin.tar.gz"
-      sha256 "afd53443f1db10f1e54eb543917bf738e9e739121f5589d975a771b0ad7589fa"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.2.0/spo-v0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "3376b8f46194c55653fb618627fdc43110d28dce67f8c266458c0105bda830a5"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.24/spo-v0.1.0-rc.24-x86_64-apple-darwin.tar.gz"
-      sha256 "a877e9b327bab5f18974148aff3191358bc34223122f220d139dbf53451000ad"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.2.0/spo-v0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "f604104a568592a3a52862c2313eb7860b5c2a6dc0de5c3356527715f56f71d2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.24/spo-v0.1.0-rc.24-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "7540fed8b19518e43d14a797a6fb41affc1a2238ed732a17d0bf180d088c9dc7"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.2.0/spo-v0.2.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "7f37546f28847137dc53ca40b1419ffdae66035b95977350b43b1337e1eab847"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.1.0-rc.24/spo-v0.1.0-rc.24-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a90ca8c9cf4333009d30a30f98903149285842d6e7829db59662faca386c755b"
+      url "https://github.com/aberoham/ms-spo-cli/releases/download/v0.2.0/spo-v0.2.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "06e3989c8b8c712bdf6bfea7452deb6dfd2d9601bd3b44bc4ff1f6a366eb1ac6"
     end
   end
 
