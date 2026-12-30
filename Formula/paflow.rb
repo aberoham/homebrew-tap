@@ -2,27 +2,27 @@ class Paflow < Formula
   desc "Read Power Automate cloud flows from the command-line"
   homepage "https://github.com/aberoham/ms-powerautomate-cli"
   license "MIT"
-  version "0.1.0-rc.10"
+  version "0.2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-aarch64-apple-darwin.tar.gz"
-      sha256 "06f514694de223e7cac06fa61a79273c87bfc22d50a34c96ca026dbdc3672af7"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.2.0/paflow-v0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "142e5f0dce1b0cc94269b4884dc595032b934089503ab26a3ccf4b56696e7850"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-x86_64-apple-darwin.tar.gz"
-      sha256 "1771c6e4edb1f2beed41d46c98bc7f753ca2c802acd40a55bfd48fff9bd5da6d"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.2.0/paflow-v0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "ef4d8989f970553191a75ec5a3a233a38576f2a12756faeaa69a26012cfc645c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "11cf6360879ce9ce2a06d4e1f83c812fa647f4fa7e6a7074898e715d50c6e325"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.2.0/paflow-v0.2.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "64be08669e8e3ba029cd8cbc3db9ed2852354e7a96e925b1225d53791a6ea5d4"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.1.0-rc.10/paflow-v0.1.0-rc.10-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "2f94eacf0b5abc216100e40b24a0f040a7301ce06c0ee1a375bacc53486f49d8"
+      url "https://github.com/aberoham/ms-powerautomate-cli/releases/download/v0.2.0/paflow-v0.2.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "caa5d0fb979a6a0970c07940d0e05cb54f175ecf5135bd99e3b8f1b72c669186"
     end
   end
 
