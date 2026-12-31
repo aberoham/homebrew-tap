@@ -2,27 +2,27 @@ class Purview < Formula
   desc "Microsoft Purview eDiscovery (Premium) searches and exports from the command line"
   homepage "https://github.com/aberoham/ms-purview-cli"
   license "MIT"
-  version "0.12.0-rc.1"
+  version "0.12.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-aarch64-apple-darwin.tar.gz"
-      sha256 "8966177fa108da45837e227519894cffa78ce263618a652b9fb3d4b5631a69c0"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.1/purview-v0.12.1-aarch64-apple-darwin.tar.gz"
+      sha256 "be1c9ce7e4d7df192522d97ce4bb3468ee2bdca36ca4a96faf54f56ef11dabe7"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-x86_64-apple-darwin.tar.gz"
-      sha256 "0a970040c3cc9b5205c6ca0b6545c039cf094876dc9088b9c3b333325e3964c6"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.1/purview-v0.12.1-x86_64-apple-darwin.tar.gz"
+      sha256 "ce0f666122281b2a36cde2821bc14a5bf74981c23df6383ff087211e3d426da2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "445bdd783f38fcb561b1df510afb6b8fe748847fe82f703b6c0b6b0d97036a86"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.1/purview-v0.12.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "3842d70768a6f3c8d01f6e53f70dd9221055e1e38d8ec7d300d0ce3007acd579"
     end
     on_intel do
-      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.0-rc.1/purview-v0.12.0-rc.1-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "9d0e27b1b8904ca31962df0bd5f205df5c7f186d3fad8c4b8c33bd1aa4423703"
+      url "https://github.com/aberoham/ms-purview-cli/releases/download/v0.12.1/purview-v0.12.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "d57f35b190c1885fc630e4bf83381e83dc86ce0bb716fbd498316686e24f0124"
     end
   end
 
