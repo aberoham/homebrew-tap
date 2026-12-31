@@ -3,7 +3,8 @@
 
 # Points Formula/purview.rb at one release of aberoham/ms-purview-cli. Pass
 # --allow-downgrade to move the formula to a lower version, as a deliberate
-# rollback does.
+# rollback does. Without it, a stable release older than the prerelease the
+# formula publishes changes nothing, and any other downgrade is refused.
 #
 # Run it with `brew ruby`, not plain `ruby`: versions are compared with
 # Homebrew's own Version class, which is how `brew upgrade` will order them.
@@ -54,6 +55,12 @@ current_version = formula[/^[ \t]*version "([^"]+)"$/, 1]
 abort "formula has no explicit version line" if current_version.nil?
 
 if !allow_downgrade && Version.new(release_version) < Version.new(current_version)
+  # A prerelease published by name stays until a newer stable release exists.
+  if current_version.include?("-") && !release_version.include?("-")
+    puts "keeping prerelease #{current_version}, which is newer than #{release_version}"
+    exit
+  end
+
   abort "refusing to move purview from #{current_version} down to #{release_version} " \
         "without --allow-downgrade"
 end

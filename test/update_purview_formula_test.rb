@@ -116,6 +116,31 @@ class UpdatePurviewFormulaTest < Minitest::Test
     assert_match(/^  version "0\.1\.0"$/, File.read(@formula))
   end
 
+  # The scheduled run asks for the newest stable release while the formula
+  # publishes a newer release candidate.
+  def test_keeps_a_prerelease_until_a_newer_stable_release
+    assert run_script("v0.2.0-rc.1")[2].success?
+    before = File.read(@formula)
+
+    out, err, status = run_script("v0.1.0")
+    assert status.success?, err
+    assert_match(/keeping prerelease 0\.2\.0-rc\.1, which is newer than 0\.1\.0/, out)
+    assert_equal before, File.read(@formula)
+
+    _, err, status = run_script("v0.2.0")
+    assert status.success?, err
+    assert_match(/^  version "0\.2\.0"$/, File.read(@formula))
+  end
+
+  def test_refuses_an_unattended_downgrade_between_releases_of_one_kind
+    [%w[v0.2.0-rc.2 v0.2.0-rc.1], %w[v0.2.0 v0.1.0]].each do |newer, older|
+      assert run_script(newer)[2].success?
+      _, err, status = run_script(older)
+      refute status.success?, "#{newer} was replaced by #{older}"
+      assert_match(/refusing to move purview/, err)
+    end
+  end
+
   def test_rerunning_the_same_release_changes_nothing
     assert run_script("v0.1.0")[2].success?
     before = File.read(@formula)
