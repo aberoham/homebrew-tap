@@ -38,7 +38,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      tag: ${{ steps.release.outputs.tag }}
+      tag: ${{ steps.formula.outputs.tag }}
       changed: ${{ steps.formula.outputs.changed }}
       base: ${{ steps.formula.outputs.base }}
     steps:
@@ -57,8 +57,10 @@ jobs:
           ruby test/update_purview_formula_test.rb
 
       # A named tag may move the formula to any release, which is how a bad
-      # release is rolled back. The unattended default takes the newest stable
-      # release and only moves up; prereleases are published only by name.
+      # release is rolled back. The unattended default takes the highest stable
+      # version, since a backport can be the latest release made, and only
+      # moves up; prereleases are published only by name, and
+      # one stays until a newer stable release exists.
       - name: Choose release
         id: release
         env:
@@ -72,7 +74,8 @@ jobs:
             allow_downgrade=true
           else
             tag="$(gh release list --repo "$RELEASE_REPOSITORY" --exclude-drafts \
-              --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')"
+              --exclude-pre-releases --limit 100 --json tagName --jq '.[].tagName' \
+              | sort -V | tail -n 1)"
             allow_downgrade=false
           fi
           if [[ -z "$tag" ]]; then
@@ -136,12 +139,20 @@ jobs:
           if [[ "$base" != absent ]]; then
             git diff --check
           fi
+          # The formula may keep a prerelease newer than TAG, so later jobs
+          # take the tag from the formula.
+          version="$(sed -n 's/^[[:blank:]]*version "\(.*\)"$/\1/p' Formula/purview.rb)"
+          if [[ -z "$version" ]]; then
+            echo "Formula/purview.rb has no version line" >&2
+            exit 1
+          fi
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
           # A retest sends the unchanged formula through the install matrix;
           # the publish job then finds nothing to commit.
           # A standalone assignment, so a git failure stops the step.
           formula_status="$(git status --porcelain -- Formula/purview.rb)"
           if [[ -z "$formula_status" && "$RETEST" != true ]]; then
-            echo "Formula already publishes ${TAG}"
+            echo "Nothing to publish: the formula stays at v${version}"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
